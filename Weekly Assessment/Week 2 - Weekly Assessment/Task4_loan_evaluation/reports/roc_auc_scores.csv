@@ -1,0 +1,4 @@
+Model,ROC_AUC
+Logistic Regression,0.6767531171363037
+Random Forest (tuned),0.6718721847587774
+XGBoost (tuned),0.6628715106192165

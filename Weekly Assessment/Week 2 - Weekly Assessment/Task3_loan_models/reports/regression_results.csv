@@ -1,0 +1,4 @@
+Model,Validation R2,Zero coefficients
+Linear Regression,0.39063008290942935,0
+Ridge,0.3906818659005479,0
+Lasso,0.3906378225361641,1

@@ -1,0 +1,4 @@
+credit.policy,purpose,int.rate,installment,log.annual.inc,dti,fico,days.with.cr.line,revol.bal,revol.util,inq.last.6mths,delinq.2yrs,pub.rec,predicted_not_fully_paid
+0,debt_consolidation,0.1551,418.99,11.03488966,15.38,647,1860.0,11214,70.1,0,0,0,0
+1,debt_consolidation,0.08,58.76,10.81977828,19.06,732,4773.0,27835,45.8,0,0,0,0
+1,all_other,0.1379,681.51,11.84220043,7.12,712,5100.0,7629,25.3,0,0,0,0

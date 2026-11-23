@@ -1,0 +1,5 @@
+Model,TN,FP,FN,TP
+Logistic Regression,1065,544,132,175
+Decision Tree,1061,548,135,172
+Random Forest (tuned),1306,303,182,125
+XGBoost (tuned),1081,528,133,174

@@ -1,0 +1,6 @@
+Feature,Importance
+numeric__int.rate,0.11955973084771777
+numeric__installment,0.10972394649746907
+numeric__days.with.cr.line,0.10888783731110177
+numeric__log.annual.inc,0.10767383195712407
+numeric__revol.util,0.10746951558365776

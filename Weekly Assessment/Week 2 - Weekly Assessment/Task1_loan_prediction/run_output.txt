@@ -1,0 +1,86 @@
+
+========== DATASET OVERVIEW ==========
+Shape: (9578, 14)
+Columns: ['credit.policy', 'purpose', 'int.rate', 'installment', 'log.annual.inc', 'dti', 'fico', 'days.with.cr.line', 'revol.bal', 'revol.util', 'inq.last.6mths', 'delinq.2yrs', 'pub.rec', 'not.fully.paid']
+
+Missing values by column:
+ credit.policy        0
+purpose              0
+int.rate             0
+installment          0
+log.annual.inc       0
+dti                  0
+fico                 0
+days.with.cr.line    0
+revol.bal            0
+revol.util           0
+inq.last.6mths       0
+delinq.2yrs          0
+pub.rec              0
+not.fully.paid       0
+dtype: int64
+
+Target counts:
+ not.fully.paid
+0    8045
+1    1533
+Name: count, dtype: int64
+
+Target proportions:
+ not.fully.paid
+0    0.8399
+1    0.1601
+Name: proportion, dtype: float64
+
+========== STRATIFIED DATA SPLIT ==========
+Train:      5,746 rows (60%)
+Validation: 1,916 rows (20%)
+Test:       1,916 rows (20%)
+Target rates (train / validation / test):
+0.1601 / 0.1602 / 0.1597
+
+========== DECISION TREE: OVERFITTING ==========
+Depth    1: train accuracy = 0.8399 | validation accuracy = 0.8398
+Depth    3: train accuracy = 0.8399 | validation accuracy = 0.8398
+Depth    5: train accuracy = 0.8446 | validation accuracy = 0.8319
+Depth   10: train accuracy = 0.8822 | validation accuracy = 0.8001
+Depth None: train accuracy = 1.0000 | validation accuracy = 0.7453
+
+Overfitting plot saved to: reports/decision_tree_overfitting.png
+
+========== LOGISTIC REGRESSION: 5-FOLD CV ==========
+Fold accuracies: [np.float64(0.8374), np.float64(0.8372), np.float64(0.8364), np.float64(0.8407), np.float64(0.8364)]
+Mean accuracy: 0.8376
+Standard deviation: 0.0016
+CV: 0.838 +/- 0.002
+
+========== SCALING LEAKAGE DEMONSTRATION ==========
+WRONG: scaler fit before split; test accuracy = 0.8413
+RIGHT: scaler fit on training data only; test accuracy = 0.8413
+Note: the two accuracy values may be close. Leakage is a flawed evaluation procedure even when it does not visibly improve the score.
+
+========== FINAL HELD-OUT TEST RESULTS ==========
+Test accuracy: 0.8403
+
+Confusion matrix:
+[[1602    8]
+ [ 298    8]]
+
+Classification report:
+              precision    recall  f1-score   support
+
+           0       0.84      1.00      0.91      1610
+           1       0.50      0.03      0.05       306
+
+    accuracy                           0.84      1916
+   macro avg       0.67      0.51      0.48      1916
+weighted avg       0.79      0.84      0.77      1916
+
+
+========== FOUR ML PROBLEM TYPES ==========
+Spam detection: Supervised learning (classification).
+Customer segmentation: Unsupervised learning (clustering).
+House price prediction: Supervised learning (regression).
+Anomaly detection: Usually unsupervised learning (outlier detection).
+
+========== TASK 1 COMPLETE ==========

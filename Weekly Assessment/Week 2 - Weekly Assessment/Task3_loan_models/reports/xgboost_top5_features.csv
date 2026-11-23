@@ -1,0 +1,6 @@
+Feature,Importance
+numeric__credit.policy,0.19161403
+categorical__purpose_small_business,0.06448301
+numeric__int.rate,0.05579057
+categorical__purpose_credit_card,0.051671028
+numeric__inq.last.6mths,0.050202094

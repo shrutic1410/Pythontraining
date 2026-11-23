@@ -1,0 +1,160 @@
+======================================================================
+DATASET
+Shape: (9578, 14)
+Target counts:
+ not.fully.paid
+0    8045
+1    1533
+Class proportions:
+ not.fully.paid
+0    0.8399
+1    0.1601
+
+Accuracy can mislead on imbalanced data: predicting the majority class
+can give high accuracy while missing many defaults (class 1). Recall,
+precision, F1 and the confusion matrix show default detection quality.
+
+Split sizes: train=5746, validation=1916, test=1916
+
+======================================================================
+RANDOM FOREST GRID SEARCH (3 parameters, 3-fold CV)
+Fitting 3 folds for each of 8 candidates, totalling 24 fits
+Random Forest best parameters: {'model__max_depth': 8, 'model__min_samples_leaf': 5, 'model__n_estimators': 200}
+Random Forest best CV F1: 0.3089
+
+======================================================================
+XGBOOST RANDOMIZED SEARCH (n_iter=15, 3-fold CV)
+Fitting 3 folds for each of 15 candidates, totalling 45 fits
+XGBoost best parameters: {'model__colsample_bytree': np.float64(0.8834959481464842), 'model__learning_rate': np.float64(0.021271934939549132), 'model__max_depth': 2, 'model__min_child_weight': 1, 'model__n_estimators': 158, 'model__subsample': np.float64(0.8199582915145766)}
+XGBoost best CV F1: 0.3493
+
+======================================================================
+VALIDATION CLASSIFICATION METRICS
+
+Logistic Regression
+Model        Logistic Regression
+Accuracy                0.647182
+Precision               0.243394
+Recall                  0.570033
+F1                      0.341131
+Confusion matrix [[TN, FP], [FN, TP]]:
+[[1065  544]
+ [ 132  175]]
+Classification report:
+              precision    recall  f1-score   support
+
+           0       0.89      0.66      0.76      1609
+           1       0.24      0.57      0.34       307
+
+    accuracy                           0.65      1916
+   macro avg       0.57      0.62      0.55      1916
+weighted avg       0.79      0.65      0.69      1916
+
+
+Decision Tree
+Model        Decision Tree
+Accuracy          0.643528
+Precision         0.238889
+Recall            0.560261
+F1                0.334956
+Confusion matrix [[TN, FP], [FN, TP]]:
+[[1061  548]
+ [ 135  172]]
+Classification report:
+              precision    recall  f1-score   support
+
+           0       0.89      0.66      0.76      1609
+           1       0.24      0.56      0.33       307
+
+    accuracy                           0.64      1916
+   macro avg       0.56      0.61      0.55      1916
+weighted avg       0.78      0.64      0.69      1916
+
+
+Random Forest (tuned)
+Model        Random Forest (tuned)
+Accuracy                  0.746868
+Precision                 0.288095
+Recall                    0.394137
+F1                        0.332875
+Confusion matrix [[TN, FP], [FN, TP]]:
+[[1310  299]
+ [ 186  121]]
+Classification report:
+              precision    recall  f1-score   support
+
+           0       0.88      0.81      0.84      1609
+           1       0.29      0.39      0.33       307
+
+    accuracy                           0.75      1916
+   macro avg       0.58      0.60      0.59      1916
+weighted avg       0.78      0.75      0.76      1916
+
+
+XGBoost (tuned)
+Model        XGBoost (tuned)
+Accuracy            0.646138
+Precision           0.244842
+Recall              0.579805
+F1                  0.344294
+Confusion matrix [[TN, FP], [FN, TP]]:
+[[1060  549]
+ [ 129  178]]
+Classification report:
+              precision    recall  f1-score   support
+
+           0       0.89      0.66      0.76      1609
+           1       0.24      0.58      0.34       307
+
+    accuracy                           0.65      1916
+   macro avg       0.57      0.62      0.55      1916
+weighted avg       0.79      0.65      0.69      1916
+
+
+Validation comparison:
+                 Model  Accuracy  Precision  Recall     F1
+      XGBoost (tuned)    0.6461     0.2448  0.5798 0.3443
+  Logistic Regression    0.6472     0.2434  0.5700 0.3411
+        Decision Tree    0.6435     0.2389  0.5603 0.3350
+Random Forest (tuned)    0.7469     0.2881  0.3941 0.3329
+
+ROC-AUC scores:
+                 Model  ROC_AUC
+  Logistic Regression   0.6768
+Random Forest (tuned)   0.6709
+      XGBoost (tuned)   0.6634
+
+Best validation classifier: XGBoost (tuned)
+Selected threshold: 0.46
+Validation recall at threshold: 0.7524
+Validation precision at threshold: 0.2129
+
+======================================================================
+REGRESSION METRICS VS MEAN BASELINE
+           Model      MAE     RMSE      R2
+Ridge Regression 127.6916 163.5130  0.4090
+   Mean baseline 168.5230 212.8730 -0.0017
+
+======================================================================
+FINAL TEST-SET EVALUATION (ONE SELECTED CLASSIFIER)
+Model        XGBoost (tuned)
+Threshold               0.46
+Accuracy            0.529749
+Precision           0.214217
+Recall              0.728758
+F1                  0.331106
+ROC_AUC             0.652542
+Test confusion matrix [[TN, FP], [FN, TP]]:
+ [[792 818]
+ [ 83 223]]
+              precision    recall  f1-score   support
+
+           0       0.91      0.49      0.64      1610
+           1       0.21      0.73      0.33       306
+
+    accuracy                           0.53      1916
+   macro avg       0.56      0.61      0.48      1916
+weighted avg       0.79      0.53      0.59      1916
+
+
+All reports and the ROC plot are saved in: /mnt/data/task4_loan_evaluation/reports

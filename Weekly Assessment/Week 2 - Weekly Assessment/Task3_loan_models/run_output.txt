@@ -1,0 +1,126 @@
+
+========== DATASET ==========
+Rows, columns: (9578, 14)
+Missing values:
+ credit.policy        0
+purpose              0
+int.rate             0
+installment          0
+log.annual.inc       0
+dti                  0
+fico                 0
+days.with.cr.line    0
+revol.bal            0
+revol.util           0
+inq.last.6mths       0
+delinq.2yrs          0
+pub.rec              0
+not.fully.paid       0
+
+Classification target counts:
+ not.fully.paid
+0    8045
+1    1533
+
+Logistic Regression: accuracy=0.6409, F1=0.3385
+
+Decision Tree: accuracy=0.8366, F1=0.0712
+
+Random Forest: accuracy=0.8377, F1=0.0716
+Random Forest OOB score: 0.8372
+
+XGBoost: accuracy=0.7484, F1=0.2891; best_iteration=1211
+
+========== VALIDATION RESULTS ==========
+                   Model  Validation accuracy  Validation F1
+     Logistic Regression               0.6409         0.3385
+XGBoost (early stopping)               0.7484         0.2891
+           Random Forest               0.8377         0.0716
+           Decision Tree               0.8366         0.0712
+
+========== LOGISTIC: predict_proba() vs predict() ==========
+      Actual  Predicted_class  Probability_class_0  Probability_class_1
+8157       0                1               0.3855               0.6145
+1928       0                0               0.7394               0.2606
+2779       0                0               0.5558               0.4442
+2520       0                1               0.4948               0.5052
+2601       1                1               0.4081               0.5919
+
+========== TOP 5 RANDOM FOREST FEATURES ==========
+                   Feature  Importance
+         numeric__int.rate     0.12017
+      numeric__installment     0.10984
+numeric__days.with.cr.line     0.10883
+       numeric__revol.util     0.10785
+   numeric__log.annual.inc     0.10577
+
+========== TOP 5 XGBOOST FEATURES ==========
+                            Feature  Importance
+             numeric__credit.policy     0.20188
+categorical__purpose_small_business     0.06978
+                  numeric__int.rate     0.05683
+            numeric__inq.last.6mths     0.05111
+   categorical__purpose_credit_card     0.04964
+
+Linear Regression: validation R2=0.3906; zero coefficients=0
+Largest absolute coefficients:
+                                 Feature  Coefficient
+                      numeric__int.rate     120.7370
+                          numeric__fico      96.3273
+                numeric__log.annual.inc      68.9064
+categorical__purpose_debt_consolidation      59.2150
+    categorical__purpose_major_purchase     -34.8580
+         categorical__purpose_all_other     -30.3601
+       categorical__purpose_educational     -23.0969
+       categorical__purpose_credit_card      20.2898
+
+Ridge: validation R2=0.3907; zero coefficients=0
+Largest absolute coefficients:
+                                 Feature  Coefficient
+                      numeric__int.rate     120.2088
+                          numeric__fico      95.7291
+                numeric__log.annual.inc      68.8968
+categorical__purpose_debt_consolidation      58.7416
+    categorical__purpose_major_purchase     -34.1037
+         categorical__purpose_all_other     -30.4801
+       categorical__purpose_educational     -22.5680
+       categorical__purpose_credit_card      19.7474
+
+Lasso: validation R2=0.3906; zero coefficients=1
+Largest absolute coefficients:
+                                 Feature  Coefficient
+                      numeric__int.rate     120.7136
+                          numeric__fico      96.3000
+                numeric__log.annual.inc      68.9080
+categorical__purpose_debt_consolidation      58.1614
+    categorical__purpose_major_purchase     -35.6576
+         categorical__purpose_all_other     -31.3419
+       categorical__purpose_educational     -23.8303
+       categorical__purpose_credit_card      19.1799
+
+Regression comparison:
+             Model  Validation R2  Zero coefficients
+Linear Regression       0.390630                  0
+            Ridge       0.390682                  0
+            Lasso       0.390638                  1
+
+========== K-MEANS k=2..8 ==========
+ k    Inertia  Silhouette
+ 2 17072.8548      0.3494
+ 3 13494.3896      0.2906
+ 4 10899.0549      0.2894
+ 5  9183.4457      0.2826
+ 6  8209.9322      0.2718
+ 7  7378.4945      0.2794
+ 8  6784.8536      0.2716
+
+Selected k=2 (highest silhouette score). Segment profiles:
+         fico           dti        revol.util       
+        count    mean count   mean      count   mean
+cluster                                             
+0        4159  739.11  4159   8.84       4159  21.96
+1        5419  689.16  5419  15.50       5419  65.86
+
+Interpretation guide: compare each cluster's mean FICO, debt-to-income ratio (DTI), and revolving-credit utilization with the overall averages. Higher FICO indicates stronger credit scores; higher DTI/utilization indicates more debt burden/credit usage.
+
+All outputs saved in: /mnt/data/task3_loan_models/reports

@@ -1,0 +1,17 @@
+task4_loan_evaluation/
+│
+├── task4_evaluation_tuning.py
+├── loan_data.csv
+├── README.md
+├── requirements.txt
+├── run_output.txt
+│
+└── reports/
+    ├── classification_metrics.csv
+    ├── confusion_matrices.csv
+    ├── roc_curves.png
+    ├── roc_auc_scores.csv
+    ├── selected_threshold.csv
+    ├── regression_metrics.csv
+    ├── final_test_metrics.csv
+    └── final_test_confusion_matrix.csv
